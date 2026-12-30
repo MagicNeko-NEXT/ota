@@ -1,0 +1,18 @@
+[
+  {
+    "datetime": 1798620766,
+    "files": [
+      {
+        "filename": "PixelOS_ovaltine-17.2-20261230-0852.zip",
+        "os_patch_level": "2026-12-05",
+        "os_sdk_level": 37,
+        "sha256": "dcfd85ad9c125971c0101732854d3ee5f2941657fbb5ea3a1b0e168d61eb38c4",
+        "size": 3221564614,
+        "url": "https://github.com/MagicNeko-NEXT/ota/releases/tag/20261230-0852",
+        "ota_property_files": "payload_metadata.bin:4625:49015,payload.bin:4625:3221556550,payload_properties.txt:3221561233:155,apex_info.pb:2282:1451,care_map.pb:3780:798,metadata:69:700,metadata.pb:837:1397                        "
+      }
+    ],
+    "type": "ci",
+    "version": "17.2"
+  }
+]
