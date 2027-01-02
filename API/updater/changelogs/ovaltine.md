@@ -1,5 +1,28 @@
 # PixelOS 17.2 — OnePlus 10T / Ace Pro (ovaltine)
 
+## 2027-01-02 — 20270102-0759
+
+### Display & Biometrics
+- Synced BOE RM692E5 (120/90/60 Hz) OFP panel timings and DSI commands from OOS 16:
+  - Added DBV reset (`51 00 00`) after exiting AOD (`0x38`) to prevent max-brightness flash on unlock/AOD exit.
+  - Added `oplus,ofp-backlight-on-period = <2>` to match the panel's 2-frame normal backlight latch on HBM exit.
+  - Dropped the `0x40` batch flag and added per-mode 1-frame post-delay (`9/12/17 ms`) in `hbm-on`.
+- Guarded `oplus_ofp_aod_off_handle()` against `power_mode_early == SDE_MODE_DPMS_OFF` to stop stale backlight restore right before screen-off.
+- Restored PWM drive profile via `oplus_hbm_pwm_state(panel, false)` when HBM clears on `SDE_MODE_DPMS_OFF` or `bl_level == 0`.
+- Restricted `oplus_ssc_interact` secondary panel notifier retries to foldable devices only.
+
+### Stability & Thermals
+- Enabled CNSS2 WLAN subsystem self-recovery (`qcom,cnss-enable-self-recovery` DT check + `post-fs-data` sysfs write) to prevent full SoC panic reboots on Wi-Fi firmware crashes.
+- Forked QTI thermal HAL into `device/oneplus/sm8450-common` with calibrated SM8475 (`cape`) skin thresholds to reduce premature thermal throttling and UI stutters.
+- Dropped bring-up `clk_ignore_unused` and `pd_ignore_unused` kernel cmdline flags on Linux 6.6.
+
+### Camera
+- Patched `CamX::NCSService::UnregisterService` in `camera.qcom.so` to unlock and return cleanly on out-of-range slot indices instead of aborting.
+- Removed premature sensor power-down in `VIDIOC_CAM_SENSOR_STOP` to avoid double power-down, MCLK warnings, and CCI refcount errors.
+
+### Incremental OTA
+- Added multi-base delta packages from `20261230-0752` (12.1 MB) and `20261230-0852` (5.0 MB).
+
 ## 2026-12-30 — 20261230-0852 (Base Release)
 
 ### Highlights
